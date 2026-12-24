@@ -95,7 +95,7 @@ every page and isn't delayed either.
 | `scripts/image_sizes.py --write` | After adding images to a page: gives each `<img>` its file's width and height, so nothing jumps while the page loads. |
 | `scripts/gallery_alt.json` | Hand-written alt text for gallery photos, keyed by Drive file id. |
 | `scripts/hero_loop.json` | The homepage background video's cut list (Drive file, start, length, crop anchors). Edit it on a branch and push: the "Build hero loop" Action downloads the clips, rebuilds `assets/video/` and commits it to that branch. Its `scout` list writes contact sheets to `_scout/` for picking shots; empty it before merging. |
-| `scripts/sitemap_lastmod.py --write` | After content changes: sets each sitemap `<lastmod>` from the page's schema dates and lists its images. |
+| `scripts/sitemap_lastmod.py --write` | After content changes: sets each sitemap `<lastmod>` from the page's schema dates and lists its images. Update the page's `dateModified` and its visible "Updated" date first. |
 | `scripts/drive_export.py` | Exports chosen Drive frames, images and trimmed clips (the "Export Drive stills" Action; manual trigger, runs on the dispatching branch). Its list is `scripts/drive_export.json`. |
 | `scripts/check_site.py <dir>` | Run by the deploy on the staged site: fails if a development path was staged or a local link would 404. |
 

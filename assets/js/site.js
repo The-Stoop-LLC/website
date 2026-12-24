@@ -409,6 +409,10 @@
     else window.addEventListener('load', loadVideo);
   }
 
+  /* ---------- Footer year ---------- */
+  var copyright = document.querySelector('.footer-bottom span');
+  if (copyright) copyright.textContent = copyright.textContent.replace(/\d{4}/, new Date().getFullYear());
+
   /* ---------- Tags ----------
      Google Analytics loads from here, and so do Tag Manager and live chat when
      they are switched on, so one edit covers every page:
