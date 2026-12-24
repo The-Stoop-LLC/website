@@ -8,7 +8,7 @@ Name, hours and profiles: The Stoop (legal name The Stoop LLC); Mon–Fri, 8am�
 
 ## Services
 
-- [All Services](https://thestooppgh.com/services/): The eight services side by side: who each is for, its published price range, and an example or timeline
+- [All Services](https://thestooppgh.com/services/): The eight services side by side: who each is for, its price, and an example or timeline
 - [Influencer Marketing](https://thestooppgh.com/services/influencer-marketing.html): Pittsburgh influencer marketing agency — strategy, influencer sourcing and vetting, rate negotiation, content approval, and ROI reporting; 15 Pittsburgh-area creators activated and 267K+ views across two X Shadyside campaigns
 - [Influencer Coaching](https://thestooppgh.com/services/influencer-coaching.html): 1-on-1 coaching for creators from a Pittsburgh agency that runs creator campaigns — pitching brands, negotiating rates, media kits, personal brand strategy, and monetization
 - [Digital Advertising](https://thestooppgh.com/services/digital-advertising.html): Pittsburgh paid media agency — strategy, creative, targeting, optimization, and reporting across Meta, TikTok, Google, YouTube, and LinkedIn; an MFPAA campaign raised $47,139 from 446 donors on a $3,645 media budget
