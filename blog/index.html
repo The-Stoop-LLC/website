@@ -181,6 +181,9 @@
       <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="34" letter-spacing="5">THE STOOP</text>
     </svg>
   </a>
+  <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
   <ul class="nav-links">
     <li><a href="../#tracks">What We Do</a></li>
     <li><a href="../#services">Services</a></li>
@@ -189,9 +192,6 @@
     <li><a href="/contact">Contact</a></li>
     <li><a href="../blog/" aria-current="page">Blog</a></li>
   </ul>
-  <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
 </nav>
 
 <main id="main">
@@ -210,7 +210,7 @@
   <div class="blog-grid">
 
     <a href="healthcare-brand-shoot-founder-film.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/take-a-nurse-800.webp 800w, ../assets/images/covers/take-a-nurse-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 45%;" src="../assets/images/covers/take-a-nurse-800.jpg" srcset="../assets/images/covers/take-a-nurse-800.jpg 800w, ../assets/images/covers/take-a-nurse-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="eager" decoding="async"></picture></div>
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/take-a-nurse-800.webp 800w, ../assets/images/covers/take-a-nurse-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 45%;" src="../assets/images/covers/take-a-nurse-800.jpg" srcset="../assets/images/covers/take-a-nurse-800.jpg 800w, ../assets/images/covers/take-a-nurse-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" fetchpriority="high" decoding="async"></picture></div>
       <div class="blog-category">Case Study Breakdown</div>
       <h2>One Day, One Home: Shooting a Founder Film and Photo Library for a Healthcare Brand</h2>
       <p class="blog-excerpt">Six scenes, a crew of two, one four-hour window at the founder&rsquo;s home. How we planned and shot the Take a Nurse founder film and photo library for a new website.</p>
@@ -228,7 +228,7 @@
     </a>
 
     <a href="tenant-event-content-playbook.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/drive/thumbs/1X8OKFLNLlEP8CYMjD7uRbWYLLN_38wJS.webp"><img style="object-position: center 55%;" src="../assets/images/drive/1X8OKFLNLlEP8CYMjD7uRbWYLLN_38wJS.jpg" alt="" loading="eager" decoding="async"></picture></div>
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/drive/thumbs/1X8OKFLNLlEP8CYMjD7uRbWYLLN_38wJS.webp"><img style="object-position: center 55%;" src="../assets/images/drive/1X8OKFLNLlEP8CYMjD7uRbWYLLN_38wJS.jpg" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="blog-category">Strategy Guide</div>
       <h2>The Tenant Event Content Playbook for Property Managers</h2>
       <p class="blog-excerpt">Two reels, five stories, one live post. The event coverage process we ran for a downtown Pittsburgh office landmark.</p>
@@ -315,33 +315,38 @@
 </main>
 
 <footer>
-  <div class="footer-brand">
-    <a href="../" class="logo">
-      <svg viewBox="0 0 260 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Stoop">
-        <rect x="0" y="28" width="8" height="12" fill="#FFCC00"/>
-        <rect x="9" y="20" width="8" height="20" fill="#FFCC00"/>
-        <rect x="18" y="12" width="8" height="28" fill="#FFCC00"/>
-        <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="30" letter-spacing="4">THE STOOP</text>
-      </svg>
-    </a>
-    <p>A digital agency built at the intersection of culture, content, and commerce. Pittsburgh, PA.</p>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="../" class="logo">
+        <svg viewBox="0 0 260 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Stoop">
+          <rect x="0" y="28" width="8" height="12" fill="#FFCC00"/>
+          <rect x="9" y="20" width="8" height="20" fill="#FFCC00"/>
+          <rect x="18" y="12" width="8" height="28" fill="#FFCC00"/>
+          <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="30" letter-spacing="4">THE STOOP</text>
+        </svg>
+      </a>
+      <p>A digital agency built at the intersection of culture, content, and commerce. Pittsburgh, PA.</p>
+    </div>
+    <div class="footer-links"><p class="footer-heading">Navigate</p><ul><li><a href="../#tracks">What We Do</a></li><li><a href="../#services">Services</a></li><li><a href="../work/">Work</a></li><li><a href="../#about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="../blog/">Blog</a></li></ul></div>
+    <div class="footer-links"><p class="footer-heading">Resources</p><ul><li><a href="../founder.html">Founder</a></li><li><a href="../process.html">How We Work</a></li><li><a href="../brand.html">Brand &amp; Press</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../reviews.html">Reviews</a></li><li><a href="../policy.html">Policy</a></li></ul></div>
+    <div class="footer-contact">
+      <p class="footer-heading">Connect</p>
+      <p>
+        <a href="mailto:mike@thestooppgh.com">mike@thestooppgh.com</a><br>
+        <a href="tel:+14126160542">(412) 616-0542</a><br>
+        Mon&ndash;Fri, 8am&ndash;6pm ET &middot; Pittsburgh, PA<br>
+        <a href="https://www.instagram.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Instagram: @thestooppgh</a><br>
+        <a href="https://www.facebook.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Facebook: @thestooppgh</a><br>
+        <a href="https://www.linkedin.com/company/the-stoop-llc/" target="_blank" rel="noopener noreferrer">LinkedIn: The Stoop LLC</a><br>
+        <a href="https://www.youtube.com/@thestooppgh" target="_blank" rel="noopener noreferrer">YouTube: @thestooppgh</a>
+      </p>
+    </div>
   </div>
-  <div class="footer-links"><p class="footer-heading">Navigate</p><ul><li><a href="../#tracks" >What We Do</a></li><li><a href="../#services">Services</a></li><li><a href="../work/">Work</a></li><li><a href="../#about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="../blog/">Blog</a></li></ul></div>
-  <div class="footer-links"><p class="footer-heading">Resources</p><ul><li><a href="../founder.html">Founder</a></li><li><a href="../process.html">How We Work</a></li><li><a href="../brand.html">Brand &amp; Press</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../reviews.html">Reviews</a></li><li><a href="../policy.html">Policy</a></li></ul></div>
-  <div class="footer-contact">
-    <p class="footer-heading">Connect</p>
-    <p>
-      <a href="mailto:mike@thestooppgh.com">mike@thestooppgh.com</a><br><a href="tel:+14126160542">(412) 616-0542</a><br>Mon&ndash;Fri, 8am&ndash;6pm ET &middot; Pittsburgh, PA<br>
-      <a href="https://www.instagram.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Instagram: @thestooppgh</a><br>
-      <a href="https://www.facebook.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Facebook: @thestooppgh</a><br>
-      <a href="https://www.linkedin.com/company/the-stoop-llc/" target="_blank" rel="noopener noreferrer">LinkedIn: The Stoop LLC</a><br><a href="https://www.youtube.com/@thestooppgh" target="_blank" rel="noopener noreferrer">YouTube: @thestooppgh</a>
-    </p>
+  <div class="footer-bottom">
+    <span>&copy; 2026 The Stoop. All Rights Reserved.</span>
+    <span>Pittsburgh, PA</span>
   </div>
 </footer>
-<div class="footer-bottom">
-  <span>&copy; 2026 The Stoop. All Rights Reserved.</span>
-  <span>Pittsburgh, PA</span>
-</div>
 
 <script src="../assets/js/site.js?v=20261224a" defer></script>
 <!-- GoHighLevel External Tracking: page views, lead attribution and the /contact form.

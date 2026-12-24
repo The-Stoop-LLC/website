@@ -11,7 +11,9 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var desktop = window.matchMedia('(min-width: 769px)');
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Reveal on scroll ----------
+     Any part of a block in view reveals it. (Asking for 10% of its height kept
+     very tall blocks blank on small or zoomed-in screens.) */
   var reveals = document.querySelectorAll('.reveal');
   if (reveals.length) {
     if ('IntersectionObserver' in window) {
@@ -22,7 +24,7 @@
             revealObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 });
+      });
       reveals.forEach(function (el) { revealObserver.observe(el); });
     } else {
       reveals.forEach(function (el) { el.classList.add('visible'); });
@@ -125,6 +127,10 @@
         player.setAttribute('allow', 'autoplay; fullscreen');
         player.setAttribute('allowfullscreen', '');
         player.title = label;
+        // The play button is gone: move keyboard focus into the player that replaced it.
+        player.addEventListener('load', function () {
+          if (document.activeElement === document.body) player.focus({ preventScroll: true });
+        });
       }
       frame.innerHTML = '';
       frame.appendChild(player);
@@ -150,7 +156,14 @@
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'cs-more';
     btn.textContent = 'Show all ' + items.length + (isVideo ? ' videos' : ' photos');
-    btn.addEventListener('click', function () { grid.classList.remove('is-collapsed'); btn.remove(); });
+    btn.addEventListener('click', function () {
+      var firstHidden = Array.prototype.filter.call(items, function (item) { return !item.getClientRects().length; })[0];
+      grid.classList.remove('is-collapsed');
+      btn.remove();
+      // The button is gone: keyboard focus continues at the first item it revealed.
+      var next = firstHidden && (isVideo ? firstHidden.querySelector('.cs-video-play') : firstHidden);
+      if (next) next.focus({ preventScroll: true });
+    });
     grid.insertAdjacentElement('afterend', btn);
   });
 
@@ -174,6 +187,49 @@
       });
     });
   }
+
+  /* ---------- Instagram posts ----------
+     One embedded post is several megabytes, so Instagram's script waits until
+     the visitor is close to the section and starts with one row; a button
+     brings in the rest. Until then each post is a plain link. */
+  document.querySelectorAll('.cs-embeds').forEach(function (grid) {
+    var posts = Array.prototype.slice.call(grid.querySelectorAll('.cs-embed'));
+    var row = desktop.matches ? 3 : 2;
+    var rest = posts.slice(row);
+    var embed = function (list) {
+      list.forEach(function (post) { post.hidden = false; post.classList.add('instagram-media'); });
+      if (window.instgrm) { window.instgrm.Embeds.process(); return; }
+      if (document.querySelector('script[src*="instagram.com/embed.js"]')) return;
+      var el = document.createElement('script');
+      el.async = true;
+      el.src = 'https://www.instagram.com/embed.js';
+      document.head.appendChild(el);
+    };
+    // Instagram's frames come without a title, which screen readers need.
+    new MutationObserver(function () {
+      grid.querySelectorAll('iframe:not([title])').forEach(function (f) { f.title = 'Instagram post'; });
+    }).observe(grid, { childList: true });
+    if (rest.length) {
+      rest.forEach(function (post) { post.hidden = true; });
+      var more = document.createElement('button');
+      more.type = 'button'; more.className = 'cs-more';
+      more.textContent = 'Show all ' + posts.length + ' posts';
+      more.addEventListener('click', function () {
+        more.remove();
+        embed(rest);
+        grid.tabIndex = -1; // keyboard focus stays with the posts, not at the top of the page
+        grid.focus({ preventScroll: true });
+      });
+      grid.insertAdjacentElement('afterend', more);
+    }
+    if (!('IntersectionObserver' in window)) { embed(posts.slice(0, row)); return; }
+    var near = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      near.disconnect();
+      embed(posts.slice(0, row));
+    }, { rootMargin: '600px 0px' });
+    near.observe(grid);
+  });
 
   /* ---------- Cover image fallback ----------
      Cover photos are served from Google Drive. If one fails to load, drop it
@@ -262,11 +318,14 @@
     if (!navLinks.id) navLinks.id = 'site-nav-links';
     menuToggle.setAttribute('aria-controls', navLinks.id);
     menuToggle.setAttribute('aria-expanded', 'false');
+    var behindMenu = document.querySelectorAll('main, footer');
     var setMenu = function (open) {
       navLinks.classList.toggle('open', open);
       menuToggle.classList.toggle('active', open);
       menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       document.body.classList.toggle('nav-open', open);
+      // The open menu covers the page, so Tab and screen readers stay in it.
+      behindMenu.forEach(function (el) { el.inert = open; });
     };
     menuToggle.addEventListener('click', function () {
       setMenu(!navLinks.classList.contains('open'));
@@ -280,6 +339,10 @@
         menuToggle.focus();
       }
     });
+    // Rotating a tablet or widening the window past the phone layout closes it.
+    if (desktop.addEventListener) {
+      desktop.addEventListener('change', function () { if (desktop.matches) setMenu(false); });
+    }
   }
 
   /* ---------- Homepage hero video ----------
