@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (gtag.js) with Consent Mode v2: storage defaults to denied
-     for visitors in the EEA, UK and Switzerland (Google models their
-     traffic) and granted everywhere else. Must run before GA4 and GTM. -->
+<!-- Google Consent Mode v2 defaults: storage is denied for visitors in the
+     EEA, UK and Switzerland (Google models their traffic) and granted
+     everywhere else. assets/js/site.js loads the GA4 tag after this. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -16,17 +16,8 @@
     ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'
   });
   gtag('js', new Date());
-  gtag('config', 'G-L3QFSMDD86');
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3QFSMDD86"></script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PWLD85D9');</script>
-<!-- End Google Tag Manager -->
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.stoopReady)document.documentElement.classList.remove('js')},4000);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Marketing Automation &amp; CRM Setup in Pittsburgh — THE STOOP</title>
 <meta name="description" content="Marketing automation and CRM workflows from a Pittsburgh agency: GoHighLevel, HubSpot, Zapier and Mailchimp setup, email sequences and lead follow-up.">
@@ -49,10 +40,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://widgets.leadconnectorhq.com">
 <link rel="preload" href="../assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261027a">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261224a">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://thestooppgh.com/services/automation-ops.html">
 <script type="application/ld+json">
@@ -132,9 +122,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PWLD85D9" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- NAV -->
 <nav>
@@ -345,11 +332,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <span>Pittsburgh, PA</span>
 </div>
 
+<script src="../assets/js/site.js?v=20261224a" defer></script>
 <!-- GoHighLevel External Tracking: page views, lead attribution and the /contact form.
      The onload/onerror flags let assets/js/contact.js tell whether it loaded. -->
 <script defer src="https://link.thestooppgh.com/js/external-tracking.js" data-tracking-id="tk_00bf48d3b0b44df5a72309753dfcfd62" onload="window.stoopTracker='loaded'" onerror="window.stoopTracker='failed'"></script>
-<script src="../assets/js/site.js?v=20261027a" defer></script>
-<!-- GoHighLevel Tracking & Chat -->
-<script defer src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="VFfiJB9V5cFgFY6M9QWC"></script>
 </body>
 </html>

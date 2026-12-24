@@ -1,8 +1,12 @@
 /* THE STOOP — shared site behavior (deferred on every page)
    The <html> element gets a .js class from an inline snippet in <head>;
-   reveal-hiding CSS is scoped to html.js so content is never stuck hidden. */
+   reveal-hiding CSS is scoped to html.js so content is never stuck hidden.
+   If this file hasn't run after 4 seconds, that snippet takes the class off
+   again and everything shows without the animation. */
 (function () {
   'use strict';
+
+  window.stoopReady = true;
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var desktop = window.matchMedia('(min-width: 769px)');
@@ -341,4 +345,79 @@
     if (document.readyState === 'complete') loadVideo();
     else window.addEventListener('load', loadVideo);
   }
+
+  /* ---------- Tags ----------
+     Google Analytics loads from here, and so do Tag Manager and live chat when
+     they are switched on, so one edit covers every page:
+       ga4   GA4 measurement ID
+       gtm   Google Tag Manager container ID; empty = not loaded
+       chat  GoHighLevel chat widget ID; empty = no chat
+     They start at the first scroll, tap, key press or mouse move, or 3.5
+     seconds after the page has loaded, so they never slow the page down. The
+     consent defaults in each page's <head> always run first. Thank-you pages
+     carry their own GA4 tag, because the lead event must not wait. */
+  var TAGS = { ga4: 'G-L3QFSMDD86', gtm: '', chat: '' };
+
+  var UNSENT = 'stoop_unsent_views';
+  var ga4 = document.querySelector('script[src*="/gtag/js"]') ? '' : TAGS.ga4;
+  var unsent = [];
+  var counted = !ga4;
+  var started = false;
+
+  var addScript = function (src, attrs, onload) {
+    var el = document.createElement('script');
+    el.async = true;
+    Object.keys(attrs).forEach(function (name) { el.setAttribute(name, attrs[name]); });
+    if (onload) el.onload = onload;
+    el.src = src;
+    document.head.appendChild(el);
+  };
+
+  // Someone who clicks through before GA4 is up would drop the page they landed
+  // on, and with it where they came from. The next page sends that view first.
+  if (ga4) {
+    try {
+      unsent = JSON.parse(sessionStorage.getItem(UNSENT)) || [];
+      sessionStorage.removeItem(UNSENT);
+    } catch (e) { /* storage blocked: only this page's view is sent */ }
+    window.addEventListener('pagehide', function () {
+      if (counted) return;
+      counted = true;
+      var views = unsent.concat({
+        page_location: location.href.split('#')[0],
+        page_referrer: document.referrer,
+        page_title: document.title
+      });
+      unsent = [];
+      try { sessionStorage.setItem(UNSENT, JSON.stringify(views)); } catch (e) { /* as above */ }
+    });
+  }
+
+  var startTags = function () {
+    if (started) return;
+    started = true;
+    if (ga4) {
+      window.gtag('config', ga4, unsent.length ? { send_page_view: false } : {});
+      unsent.forEach(function (view) { window.gtag('event', 'page_view', view); });
+      if (unsent.length) window.gtag('event', 'page_view');
+      addScript('https://www.googletagmanager.com/gtag/js?id=' + ga4, {}, function () { counted = true; });
+    }
+    if (TAGS.gtm) {
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      addScript('https://www.googletagmanager.com/gtm.js?id=' + TAGS.gtm, {});
+    }
+    if (TAGS.chat) {
+      addScript('https://widgets.leadconnectorhq.com/loader.js', {
+        'data-resources-url': 'https://widgets.leadconnectorhq.com/chat-widget/loader.js',
+        'data-widget-id': TAGS.chat
+      });
+    }
+  };
+
+  ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'mousemove'].forEach(function (type) {
+    window.addEventListener(type, startTags, { once: true, passive: true });
+  });
+  var startSoon = function () { setTimeout(startTags, 3500); };
+  if (document.readyState === 'complete') startSoon();
+  else window.addEventListener('load', startSoon);
 })();

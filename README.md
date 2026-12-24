@@ -48,7 +48,7 @@ on every page's `<link>`/`<script>` so browsers fetch the new file.
 ## Contact form and leads
 
 `/contact` is a native HTML form. GoHighLevel's External Tracking script
-(on every page, loaded before `site.js`) captures the submit and creates
+(on every page, loaded after `site.js`) captures the submit and creates
 the contact in GHL; fields are mapped to GHL contact fields in GHL.
 
 - Required: first name, last name, email, phone, service. Optional:
@@ -61,12 +61,29 @@ the contact in GHL; fields are mapped to GHL contact fields in GHL.
 - If GHL's script can't load (e.g. an ad blocker), the form shows the
   email/phone fallback instead of submitting.
 
-## Analytics
+## Analytics and tags
 
-GA4 (`G-L3QFSMDD86`) with Consent Mode v2 defaults (storage denied for
-EEA/UK/Swiss visitors, granted elsewhere), plus a GTM container
-(`GTM-PWLD85D9`, empty for now). Don't add a GA4 tag for the same ID in GTM:
-pageviews would count twice.
+Each page's `<head>` sets the Google Consent Mode v2 defaults (storage denied
+for EEA/UK/Swiss visitors, granted elsewhere). `assets/js/site.js` then loads
+the tags listed in its `TAGS` setting:
+
+- `ga4`: the GA4 measurement ID (`G-L3QFSMDD86`).
+- `gtm`: a Google Tag Manager container ID. Empty, because the container the
+  site used (`GTM-PWLD85D9`) has no tags in it and cost every page about
+  118 KB. If you start using it, don't add a GA4 tag for the same ID in GTM:
+  pageviews would count twice.
+- `chat`: a GoHighLevel chat widget ID. Empty, because the old widget ID is no
+  longer valid. Paste a new one here to put chat on every page.
+
+They load at the visitor's first scroll, tap, key press or mouse move, or 3.5
+seconds after the page has loaded, so they don't slow the page down. A visit
+that ends sooner than that, with no scroll or tap, isn't counted. If someone
+clicks through before GA4 is up, the next page also sends the first page's
+view, so the visit keeps its landing page and source.
+
+Thank-you pages and `404.html` carry the GA4 tag in their own `<head>`, so
+`generate_lead` never waits. GoHighLevel's External Tracking script is on
+every page and isn't delayed either.
 
 ## Scripts
 
