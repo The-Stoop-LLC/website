@@ -594,6 +594,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
     transform: translateX(0);
   }
 
+/* SERVICES PAGE: one block per service with who it is for, price and example */
+.svc-hub { max-width: 1280px; margin: 0 auto; }
+
+.svc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+
+.svc-item { padding: 40px 36px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+
+.svc-item h3 { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+
+.svc-item h3 a { color: var(--white); text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+.svc-item h3 a:hover { color: var(--yellow); }
+
+.svc-item p { font-size: 0.9375rem; line-height: 1.7; color: var(--mid); }
+
+.svc-item dl { display: grid; grid-template-columns: 96px 1fr; gap: 12px 16px; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.875rem; line-height: 1.6; }
+
+.svc-item dt { color: var(--yellow); font-weight: 700; }
+
+.svc-item dd { margin: 0; color: var(--white); }
+
 /* STATS */
   .stats-bar {
     display: grid;
@@ -1158,7 +1179,7 @@ a.case-card {
 .footer-grid {
     padding: 60px 40px;
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    grid-template-columns: 1.4fr 0.8fr 1.2fr 0.9fr 1.3fr;
     gap: 40px;
   }
 
@@ -1181,6 +1202,8 @@ footer a:hover { color: var(--yellow); }
 .footer-links a, .footer-contact a { display: inline-block; padding: 4px 0; }
 
 .footer-contact p { line-height: 2; }
+
+.footer-contact .footer-heading { line-height: inherit; }
 
 .footer-bottom {
     border-top: 1px solid rgba(255,255,255,0.05); padding: 24px 40px;
@@ -1897,6 +1920,9 @@ nav {
   .drive-gallery-grid { column-count: 2; }
   .video-grid { grid-template-columns: 1fr; }
   .design-grid { grid-template-columns: 1fr 1fr; }
+  /* Footer: logo on top, the three link lists in a row, contact details below */
+  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-brand, .footer-contact { grid-column: 1 / -1; }
 }
 
 /* ============================================
@@ -1958,6 +1984,8 @@ nav {
   /* CASE STUDIES */
   .case-hero { padding: 120px 20px 60px; }
   .case-content { padding: 60px 20px; }
+  .svc-list { grid-template-columns: 1fr; margin-top: 32px; }
+  .svc-item { padding: 28px 20px; }
   .campaigns { padding: 60px 20px; }
   .metrics-section { padding: 60px 20px; }
   .metrics-grid { grid-template-columns: 1fr; }
@@ -1986,8 +2014,9 @@ nav {
   .steps-grid { grid-template-columns: 1fr; }
 
   /* FOOTER */
-  .footer-grid { grid-template-columns: 1fr; }
-  .footer-bottom { flex-direction: column; gap: 8px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; padding: 60px 20px; gap: 40px 20px; }
+  .footer-contact { grid-column: auto; }
+  .footer-bottom { flex-direction: column; gap: 8px; padding-left: 20px; padding-right: 20px; }
 }
 
 /* ============================================
