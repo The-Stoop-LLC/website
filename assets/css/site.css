@@ -761,7 +761,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
     font-size: 0.625rem;
     letter-spacing: 5px;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.55);
     writing-mode: vertical-rl;
   }
 
