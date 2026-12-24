@@ -18,6 +18,7 @@ Behavior:
   - Rewrites the <img src> inside <a class="cs-tile"> links and
     <div class="cs-video-frame"> posters from drive/<id>.jpg to
     drive/thumbs/<id>.webp. Other uses (hero covers) keep the full JPEG.
+  - Fills in missing <img> width and height (scripts/image_sizes.py).
   - Idempotent: re-running changes nothing once thumbnails and srcs are current.
 """
 
@@ -27,6 +28,8 @@ import re
 from pathlib import Path
 
 from PIL import Image, ImageOps
+
+from image_sizes import update_pages
 
 REPO = Path(__file__).resolve().parent.parent
 SRC_DIR = REPO / "assets" / "images" / "drive"
@@ -80,7 +83,8 @@ def rewrite_pages() -> int:
 def main() -> int:
     made = build_thumbs()
     changed = rewrite_pages()
-    print(f"made {made} thumbnails; rewrote tile srcs in {changed} pages")
+    sized = len(update_pages(write=True))
+    print(f"made {made} thumbnails; rewrote tile srcs in {changed} pages; added image sizes in {sized} pages")
     return 0
 
 

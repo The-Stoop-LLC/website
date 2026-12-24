@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (gtag.js) with Consent Mode v2: storage defaults to denied
-     for visitors in the EEA, UK and Switzerland (Google models their
-     traffic) and granted everywhere else. Must run before GA4 and GTM. -->
+<!-- Google Consent Mode v2 defaults: storage is denied for visitors in the
+     EEA, UK and Switzerland (Google models their traffic) and granted
+     everywhere else. assets/js/site.js loads the GA4 tag after this. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -16,34 +16,25 @@
     ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'
   });
   gtag('js', new Date());
-  gtag('config', 'G-L3QFSMDD86');
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3QFSMDD86"></script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PWLD85D9');</script>
-<!-- End Google Tag Manager -->
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.stoopReady)document.documentElement.classList.remove('js')},4000);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>How to Calculate Influencer Marketing ROI — THE STOOP</title>
 <meta name="description" content="Using real data from 15+ influencer activations, here's how to measure CPM, CPC, and engagement to calculate actual influencer marketing ROI.">
-<meta property="og:title" content="How to Calculate Influencer Marketing ROI — THE STOOP">
+<meta property="og:title" content="How to Calculate Influencer Marketing ROI (With Real Numbers) — THE STOOP">
 <meta property="og:description" content="Using real data from 15+ influencer activations, here's how to measure CPM, CPC, and engagement to calculate actual influencer marketing ROI.">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-01-15">
-<meta property="article:modified_time" content="2026-09-26">
+<meta property="article:modified_time" content="2026-10-28">
 <meta property="og:image" content="https://thestooppgh.com/assets/og/influencer-marketing-roi-guide.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="How to Calculate Influencer Marketing ROI (With Real Numbers) — The Stoop">
 <meta property="og:url" content="https://thestooppgh.com/blog/influencer-marketing-roi-guide.html">
-<meta property="og:site_name" content="THE STOOP">
+<meta property="og:site_name" content="The Stoop">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How to Calculate Influencer Marketing ROI — THE STOOP">
+<meta name="twitter:title" content="How to Calculate Influencer Marketing ROI (With Real Numbers) — THE STOOP">
 <meta name="twitter:description" content="Using real data from 15+ influencer activations, here's how to measure CPM, CPC, and engagement to calculate actual influencer marketing ROI.">
 <meta name="twitter:image" content="https://thestooppgh.com/assets/og/influencer-marketing-roi-guide.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -54,10 +45,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="alternate" type="application/rss+xml" title="The Stoop Blog" href="https://thestooppgh.com/blog/feed.xml">
 <link rel="canonical" href="https://thestooppgh.com/blog/influencer-marketing-roi-guide.html">
-<link rel="preconnect" href="https://widgets.leadconnectorhq.com">
 <link rel="preload" href="../assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261027a">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261224a">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -67,7 +57,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  "description": "Using real data from 15+ influencer activations, here's how to measure CPM, CPC, and engagement to calculate actual influencer marketing ROI.",
  "image": "https://thestooppgh.com/assets/og/influencer-marketing-roi-guide.png",
  "datePublished": "2026-01-15",
- "dateModified": "2026-09-26",
+ "dateModified": "2026-10-28",
  "author": {
   "@type": "Person",
   "@id": "https://thestooppgh.com/founder.html#person",
@@ -82,8 +72,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  "publisher": {
   "@type": "Organization",
   "@id": "https://thestooppgh.com/#organization",
-  "name": "The Stoop LLC",
-  "alternateName": "The Stoop",
+  "name": "The Stoop",
+  "legalName": "The Stoop LLC",
   "url": "https://thestooppgh.com/",
   "logo": {
    "@type": "ImageObject",
@@ -127,9 +117,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PWLD85D9" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- NAV -->
 <nav>
@@ -141,17 +128,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="34" letter-spacing="5">THE STOOP</text>
     </svg>
   </a>
+  <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
   <ul class="nav-links">
     <li><a href="../#tracks">What We Do</a></li>
-    <li><a href="../#services">Services</a></li>
+    <li><a href="../services/">Services</a></li>
     <li><a href="../work/">Work</a></li>
     <li><a href="../#about">About</a></li>
     <li><a href="/contact">Contact</a></li>
     <li><a href="../blog/" aria-current="page">Blog</a></li>
   </ul>
-  <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
 </nav>
 
 <main id="main">
@@ -163,13 +150,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="case-industry-label reveal">Industry Knowledge</div>
   <h1 class="reveal">HOW TO CALCULATE INFLUENCER MARKETING ROI</h1>
   <div class="case-tagline reveal">Real Numbers from 15+ Influencer Activations</div>
-  <p class="case-hero-desc reveal">January 2026 &middot; 12 min read &middot; By <a href="https://www.linkedin.com/in/michaelpernice/" target="_blank" rel="noopener noreferrer" style="color:var(--yellow);text-decoration:none;">Mike Pernice</a></p>
+  <p class="case-hero-desc reveal"><time datetime="2026-01-15">January 2026</time> &middot; Updated <time datetime="2026-10-28">October 2026</time> &middot; 4 min read &middot; By <a href="../founder.html" rel="author" class="text-link">Mike Pernice</a></p>
 </section>
 
 <!-- ARTICLE BODY -->
 <div class="article-body">
 
-  <div class="reveal" style="background:rgba(255,204,0,0.05);border:1px solid rgba(255,204,0,0.15);padding:24px;margin-bottom:32px;font-size:14px;line-height:1.8;color:var(--mid);"><strong>TL;DR:</strong> Measure influencer marketing ROI using CPM, CPC, and engagement rate — not follower count. The Stoop's campaigns consistently deliver $4-$31 CPMs (vs. $20-$50 industry average) and $1-$2 CPCs. Track views, impressions, engagements, link clicks, and new followers.</div>
+  <div class="reveal" style="background:rgba(255,204,0,0.05);border:1px solid rgba(255,204,0,0.15);padding:24px;margin-bottom:32px;font-size:14px;line-height:1.8;color:var(--mid);"><strong>TL;DR:</strong> Measure influencer marketing ROI using CPM, CPC, and engagement rate — not follower count. The Stoop's campaigns consistently deliver $4-$31 CPMs (vs. $20-$50 industry average) and $1-$2.29 CPCs. Track views, impressions, engagements, link clicks, and new followers.</div>
+
+  <h2 class="reveal">What Is Influencer Marketing ROI?</h2>
+  <p class="reveal">Influencer marketing ROI is what a campaign returns compared with what it cost: <strong>ROI = (revenue attributed to the campaign &minus; total cost) &divide; total cost &times; 100</strong>. Total cost means influencer fees, management and any ad spend. Most local awareness campaigns can&rsquo;t trace every sale, so the working measures are cost efficiency: CPM, CPC and cost per view.</p>
 
   <h2 class="reveal">Why Most Brands Get ROI Wrong</h2>
   <p class="reveal">Most brands judge influencer campaigns by follower count. An influencer with 100K followers isn't automatically worth more than one with 10K. What matters is <strong>CPM, CPC, and engagement rate</strong> &mdash; the same metrics you'd use to evaluate any paid media campaign.</p>
@@ -195,9 +185,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="stat-box"><div class="num">$4</div><div class="label">Dr. Tea CPM</div></div>
     <div class="stat-box"><div class="num">$2</div><div class="label">Dr. Tea CPC</div></div>
   </div>
-  <p class="reveal">Industry average CPM sits at <strong>$20&ndash;$50</strong>, with CPC varying widely by niche. Across 15+ influencer activations, The Stoop consistently delivers CPMs between <strong>$4&ndash;$31</strong> &mdash; at or below the industry average.</p>
+  <p class="reveal">Industry average CPM sits at <strong>$20&ndash;$50</strong>, with CPC varying widely by niche. Across 15+ influencer activations, The Stoop consistently delivers CPMs between <strong>$4&ndash;$31</strong> &mdash; at or below the industry average. The X Shadyside figures come from <a href="15-fitness-influencers-267k-views.html">two campaigns with 15 fitness creators</a>; the Dr. Tea figures from the <a href="how-we-generated-480k-views-for-dr-tea.html">2-influencer #LoveIsBrewing Valentine&rsquo;s campaign</a>.</p>
   <div class="cs-media reveal cs-media--wide">
-    <a class="cs-tile" href="../assets/images/covers/x-shadyside-1600.jpg"><img src="../assets/images/covers/x-shadyside-800.webp" alt="The New Year, New Us cast: seven creators, one 3-hour shoot" loading="lazy" decoding="async"></a>
+    <a class="cs-tile" href="../assets/images/covers/x-shadyside-1600.jpg"><img src="../assets/images/covers/x-shadyside-800.webp" width="800" height="533" alt="The New Year, New Us cast: seven creators, one 3-hour shoot" loading="lazy" decoding="async"></a>
   </div>
 
   <h2 class="reveal">How to Calculate Your Own</h2>
@@ -209,6 +199,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <li><strong>Step 5:</strong> Factor in content reuse value &mdash; influencer content can be repurposed for ads, social, and web</li>
   </ul>
 
+  <h2 class="reveal">A Worked Example: X Shadyside</h2>
+  <p class="reveal">For <a href="../work/x-shadyside.html">X Shadyside</a>, a family-owned fitness facility in Pittsburgh&rsquo;s Shadyside neighborhood, The Stoop ran two influencer campaigns with 15 local creators: &ldquo;New Year, New Us&rdquo; (December 2022 to February 2023) and &ldquo;Fall into Fitness&rdquo; (August to September 2023). Here is the math on the published numbers:</p>
+  <ul class="reveal">
+    <li><strong>Cost per view:</strong> $6,750 in influencer spend &divide; 267,838 views = about <strong>$0.025</strong></li>
+    <li><strong>CTR, New Year, New Us:</strong> 3,711 link clicks &divide; 150,718 impressions &times; 100 = <strong>2.46%</strong></li>
+    <li><strong>CTR, Fall into Fitness:</strong> 2,105 link clicks &divide; 156,590 impressions &times; 100 = <strong>1.34%</strong></li>
+  </ul>
+  <p class="reveal">When donations or sales can be traced, compare them with what you spent. Our <a href="anatomy-of-a-47k-nonprofit-campaign.html">MFPAA capital campaign</a> (paid media, not influencers) raised $47,139 on a $3,645 media budget: <strong>$12.93 in donations for every $1 of media spend</strong>. A full ROI figure would also count management and any other costs.</p>
+
   <h2 class="reveal">When Influencer Marketing Makes Sense</h2>
   <p class="reveal">Influencer marketing works best for <strong>local businesses, product launches, seasonal campaigns, and brand awareness plays</strong>. When it doesn't make sense: no tracking in place, no clear goal, or wrong audience fit. If you can't measure it, you can't improve it &mdash; and you definitely can't prove ROI.</p>
 
@@ -216,7 +215,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <h2 class="reveal">Frequently Asked Questions</h2>
   <div class="reveal" style="border-bottom:1px solid rgba(255,255,255,0.06);padding:20px 0;">
     <h3 style="font-size:15px;font-weight:700;color:var(--white);margin-bottom:10px;">How do you calculate influencer marketing ROI?</h3>
-    <p style="font-size:14px;line-height:1.8;color:var(--mid);">Divide total cost by impressions and multiply by 1,000 for CPM, or divide by link clicks for CPC. Compare against industry benchmarks to measure relative performance.</p>
+    <p style="font-size:14px;line-height:1.8;color:var(--mid);">Subtract the campaign&rsquo;s total cost (influencer fees, management and any ad spend) from the revenue you can attribute to it, divide by the total cost and multiply by 100. When sales can&rsquo;t be traced to the campaign, judge it on cost efficiency instead: CPM (cost &divide; impressions &times; 1,000), CPC (cost &divide; link clicks) and cost per view, against benchmarks and your own past campaigns.</p>
   </div>
   <div class="reveal" style="border-bottom:1px solid rgba(255,255,255,0.06);padding:20px 0;">
     <h3 style="font-size:15px;font-weight:700;color:var(--white);margin-bottom:10px;">What is a good CPM for influencer marketing?</h3>
@@ -237,12 +236,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <a href="how-we-generated-480k-views-for-dr-tea.html" class="reveal">
     <div class="cat">Case Study Breakdown</div>
     <h4>How We Generated 480K Views for a Local Bubble Tea Shop</h4>
-    <div class="meta">November 2025 &middot; 8 min read</div>
+    <div class="meta">November 2025 &middot; 4 min read</div>
   </a>
   <a href="anatomy-of-a-47k-nonprofit-campaign.html" class="reveal">
     <div class="cat">Case Study Breakdown</div>
     <h4>Anatomy of a $47K Nonprofit Capital Campaign</h4>
-    <div class="meta">December 2025 &middot; 10 min read</div>
+    <div class="meta">December 2025 &middot; 4 min read</div>
   </a>
 </div>
 
@@ -250,39 +249,43 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </main>
 
 <footer>
-  <div class="footer-brand">
-    <a href="../" class="logo">
-      <svg viewBox="0 0 260 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Stoop">
-        <rect x="0" y="28" width="8" height="12" fill="#FFCC00"/>
-        <rect x="9" y="20" width="8" height="20" fill="#FFCC00"/>
-        <rect x="18" y="12" width="8" height="28" fill="#FFCC00"/>
-        <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="30" letter-spacing="4">THE STOOP</text>
-      </svg>
-    </a>
-    <p>A digital agency built at the intersection of culture, content, and commerce. Pittsburgh, PA.</p>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="../" class="logo">
+        <svg viewBox="0 0 260 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Stoop">
+          <rect x="0" y="28" width="8" height="12" fill="#FFCC00"/>
+          <rect x="9" y="20" width="8" height="20" fill="#FFCC00"/>
+          <rect x="18" y="12" width="8" height="28" fill="#FFCC00"/>
+          <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="30" letter-spacing="4">THE STOOP</text>
+        </svg>
+      </a>
+      <p>A digital agency built at the intersection of culture, content, and commerce. Pittsburgh, PA.</p>
+    </div>
+    <div class="footer-links"><p class="footer-heading">Navigate</p><ul><li><a href="../#tracks">What We Do</a></li><li><a href="../services/">Services</a></li><li><a href="../work/">Work</a></li><li><a href="../#about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="../blog/">Blog</a></li></ul></div>
+    <div class="footer-links"><p class="footer-heading">Services</p><ul><li><a href="../services/influencer-marketing.html">Influencer Marketing</a></li><li><a href="../services/influencer-coaching.html">Influencer Coaching</a></li><li><a href="../services/digital-advertising.html">Digital Advertising</a></li><li><a href="../services/content-development.html">Content Development</a></li><li><a href="../services/organic-social.html">Organic Social</a></li><li><a href="../services/design-branding.html">Design &amp; Branding</a></li><li><a href="../services/website-design.html">Website Design</a></li><li><a href="../services/automation-ops.html">Automation &amp; Ops</a></li></ul></div>
+    <div class="footer-links"><p class="footer-heading">Resources</p><ul><li><a href="../founder.html">Founder</a></li><li><a href="../process.html">How We Work</a></li><li><a href="../brand.html">Brand &amp; Press</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../reviews.html">Reviews</a></li><li><a href="../policy.html">Policy</a></li></ul></div>
+    <div class="footer-contact">
+      <p class="footer-heading">Connect</p>
+      <p>
+        <a href="mailto:mike@thestooppgh.com">mike@thestooppgh.com</a><br>
+        <a href="tel:+14126160542">(412) 616-0542</a><br>
+        Mon&ndash;Fri, 8am&ndash;6pm ET &middot; Pittsburgh, PA<br>
+        <a href="https://www.instagram.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Instagram: @thestooppgh</a><br>
+        <a href="https://www.facebook.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Facebook: @thestooppgh</a><br>
+        <a href="https://www.linkedin.com/company/the-stoop-llc/" target="_blank" rel="noopener noreferrer">LinkedIn: The Stoop LLC</a><br>
+        <a href="https://www.youtube.com/@thestooppgh" target="_blank" rel="noopener noreferrer">YouTube: @thestooppgh</a>
+      </p>
+    </div>
   </div>
-  <div class="footer-links"><p class="footer-heading">Navigate</p><ul><li><a href="../#tracks" >What We Do</a></li><li><a href="../#services">Services</a></li><li><a href="../work/">Work</a></li><li><a href="../#about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="../blog/">Blog</a></li></ul></div>
-  <div class="footer-links"><p class="footer-heading">Resources</p><ul><li><a href="../founder.html">Founder</a></li><li><a href="../process.html">How We Work</a></li><li><a href="../brand.html">Brand &amp; Press</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../reviews.html">Reviews</a></li><li><a href="../policy.html">Policy</a></li></ul></div>
-  <div class="footer-contact">
-    <p class="footer-heading">Connect</p>
-    <p>
-      <a href="mailto:mike@thestooppgh.com">mike@thestooppgh.com</a><br><a href="tel:+14126160542">(412) 616-0542</a><br>Mon&ndash;Fri, 8am&ndash;6pm ET &middot; Pittsburgh, PA<br>
-      <a href="https://www.instagram.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Instagram: @thestooppgh</a><br>
-      <a href="https://www.facebook.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Facebook: @thestooppgh</a><br>
-      <a href="https://www.linkedin.com/company/the-stoop-llc/" target="_blank" rel="noopener noreferrer">LinkedIn: The Stoop LLC</a>
-    </p>
+  <div class="footer-bottom">
+    <span>&copy; 2026 The Stoop. All Rights Reserved.</span>
+    <span>Pittsburgh, PA</span>
   </div>
 </footer>
-<div class="footer-bottom">
-  <span>&copy; 2026 The Stoop. All Rights Reserved.</span>
-  <span>Pittsburgh, PA</span>
-</div>
 
+<script src="../assets/js/site.js?v=20261224a" defer></script>
 <!-- GoHighLevel External Tracking: page views, lead attribution and the /contact form.
      The onload/onerror flags let assets/js/contact.js tell whether it loaded. -->
 <script defer src="https://link.thestooppgh.com/js/external-tracking.js" data-tracking-id="tk_00bf48d3b0b44df5a72309753dfcfd62" onload="window.stoopTracker='loaded'" onerror="window.stoopTracker='failed'"></script>
-<script src="../assets/js/site.js?v=20261027a" defer></script>
-<!-- GoHighLevel Tracking & Chat -->
-<script defer src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="VFfiJB9V5cFgFY6M9QWC"></script>
 </body>
 </html>

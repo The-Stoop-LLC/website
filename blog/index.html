@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (gtag.js) with Consent Mode v2: storage defaults to denied
-     for visitors in the EEA, UK and Switzerland (Google models their
-     traffic) and granted everywhere else. Must run before GA4 and GTM. -->
+<!-- Google Consent Mode v2 defaults: storage is denied for visitors in the
+     EEA, UK and Switzerland (Google models their traffic) and granted
+     everywhere else. assets/js/site.js loads the GA4 tag after this. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -16,20 +16,11 @@
     ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted'
   });
   gtag('js', new Date());
-  gtag('config', 'G-L3QFSMDD86');
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3QFSMDD86"></script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PWLD85D9');</script>
-<!-- End Google Tag Manager -->
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.stoopReady)document.documentElement.classList.remove('js')},4000);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Blog — THE STOOP</title>
-<meta name="description" content="Insights, strategies, case studies, and industry knowledge from The Stoop — a digital agency at the intersection of culture, content, and commerce.">
+<title>Influencer &amp; Social Media Marketing Blog — THE STOOP</title>
+<meta name="description" content="Case-study breakdowns and how-to guides from a Pittsburgh agency on influencer marketing, organic social, paid media and content, with real campaign numbers.">
 <meta property="og:title" content="Blog — THE STOOP">
 <meta property="og:description" content="Strategies, case studies, and industry knowledge from the front lines of digital marketing.">
 <meta property="og:type" content="website">
@@ -38,7 +29,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Stoop — digital advertising and influencer marketing agency in Pittsburgh, PA">
 <meta property="og:url" content="https://thestooppgh.com/blog/">
-<meta property="og:site_name" content="THE STOOP">
+<meta property="og:site_name" content="The Stoop">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Blog — THE STOOP">
@@ -49,10 +40,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://widgets.leadconnectorhq.com">
 <link rel="preload" href="../assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261027a">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261224a">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="alternate" type="application/rss+xml" title="The Stoop Blog" href="https://thestooppgh.com/blog/feed.xml">
 <link rel="canonical" href="https://thestooppgh.com/blog/">
@@ -66,8 +56,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
  "publisher": {
   "@type": "Organization",
   "@id": "https://thestooppgh.com/#organization",
-  "name": "The Stoop LLC",
-  "alternateName": "The Stoop",
+  "name": "The Stoop",
+  "legalName": "The Stoop LLC",
   "url": "https://thestooppgh.com/",
   "logo": {
    "@type": "ImageObject",
@@ -180,9 +170,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PWLD85D9" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- NAV -->
 <nav>
@@ -194,17 +181,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="34" letter-spacing="5">THE STOOP</text>
     </svg>
   </a>
+  <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
   <ul class="nav-links">
     <li><a href="../#tracks">What We Do</a></li>
-    <li><a href="../#services">Services</a></li>
+    <li><a href="../services/">Services</a></li>
     <li><a href="../work/">Work</a></li>
     <li><a href="../#about">About</a></li>
     <li><a href="/contact">Contact</a></li>
     <li><a href="../blog/" aria-current="page">Blog</a></li>
   </ul>
-  <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
 </nav>
 
 <main id="main">
@@ -223,101 +210,101 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="blog-grid">
 
     <a href="healthcare-brand-shoot-founder-film.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/take-a-nurse-800.webp 800w, ../assets/images/covers/take-a-nurse-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 45%;" src="../assets/images/covers/take-a-nurse-800.jpg" srcset="../assets/images/covers/take-a-nurse-800.jpg 800w, ../assets/images/covers/take-a-nurse-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="eager" decoding="async"></picture></div>
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/take-a-nurse-800.webp 800w, ../assets/images/covers/take-a-nurse-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 45%;" src="../assets/images/covers/take-a-nurse-800.jpg" width="800" height="450" srcset="../assets/images/covers/take-a-nurse-800.jpg 800w, ../assets/images/covers/take-a-nurse-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" fetchpriority="high" decoding="async"></picture></div>
       <div class="blog-category">Case Study Breakdown</div>
       <h2>One Day, One Home: Shooting a Founder Film and Photo Library for a Healthcare Brand</h2>
       <p class="blog-excerpt">Six scenes, a crew of two, one four-hour window at the founder&rsquo;s home. How we planned and shot the Take a Nurse founder film and photo library for a new website.</p>
-      <div class="blog-meta">September 2026 &middot; 7 min read</div>
-      <span class="read-more">Read Article &rarr;</span>
-    </a>
-
-    <a href="social-media-historic-office-building.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/union-trust-building-800.webp 800w, ../assets/images/covers/union-trust-building-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 50%;" src="../assets/images/covers/union-trust-building-800.jpg" srcset="../assets/images/covers/union-trust-building-800.jpg 800w, ../assets/images/covers/union-trust-building-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="eager" decoding="async"></picture></div>
-      <div class="blog-category">Case Study Breakdown</div>
-      <h2>Social Media for a Historic Office Building: 18 Months With the Union Trust Building</h2>
-      <p class="blog-excerpt">A 1.8% audience share, a building full of stories, and the series that grew Instagram followers 22% in six months.</p>
-      <div class="blog-meta">September 2026 &middot; 9 min read</div>
-      <span class="read-more">Read Article &rarr;</span>
-    </a>
-
-    <a href="tenant-event-content-playbook.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/drive/thumbs/1X8OKFLNLlEP8CYMjD7uRbWYLLN_38wJS.webp"><img style="object-position: center 55%;" src="../assets/images/drive/1X8OKFLNLlEP8CYMjD7uRbWYLLN_38wJS.jpg" alt="" loading="eager" decoding="async"></picture></div>
-      <div class="blog-category">Strategy Guide</div>
-      <h2>The Tenant Event Content Playbook for Property Managers</h2>
-      <p class="blog-excerpt">Two reels, five stories, one live post. The event coverage process we run for a downtown Pittsburgh office landmark.</p>
       <div class="blog-meta">September 2026 &middot; 8 min read</div>
       <span class="read-more">Read Article &rarr;</span>
     </a>
 
+    <a href="social-media-historic-office-building.html" class="blog-card reveal">
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/union-trust-building-800.webp 800w, ../assets/images/covers/union-trust-building-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 50%;" src="../assets/images/covers/union-trust-building-800.jpg" width="800" height="533" srcset="../assets/images/covers/union-trust-building-800.jpg 800w, ../assets/images/covers/union-trust-building-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="eager" decoding="async"></picture></div>
+      <div class="blog-category">Case Study Breakdown</div>
+      <h2>Social Media for a Historic Office Building: 18 Months With the Union Trust Building</h2>
+      <p class="blog-excerpt">A 1.8% audience share, a building full of stories, and the series that grew Instagram followers 22% in six months.</p>
+      <div class="blog-meta">September 2026 &middot; 7 min read</div>
+      <span class="read-more">Read Article &rarr;</span>
+    </a>
+
+    <a href="tenant-event-content-playbook.html" class="blog-card reveal">
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/drive/thumbs/1X8OKFLNLlEP8CYMjD7uRbWYLLN_38wJS.webp"><img style="object-position: center 55%;" src="../assets/images/drive/1X8OKFLNLlEP8CYMjD7uRbWYLLN_38wJS.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="blog-category">Strategy Guide</div>
+      <h2>The Tenant Event Content Playbook for Property Managers</h2>
+      <p class="blog-excerpt">Two reels, five stories, one live post. The event coverage process we ran for a downtown Pittsburgh office landmark.</p>
+      <div class="blog-meta">September 2026 &middot; 6 min read</div>
+      <span class="read-more">Read Article &rarr;</span>
+    </a>
+
     <a href="content-production-at-scale-gym.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/iron-24-800.webp 800w, ../assets/images/covers/iron-24-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 40%;" src="../assets/images/covers/iron-24-800.jpg" srcset="../assets/images/covers/iron-24-800.jpg 800w, ../assets/images/covers/iron-24-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/iron-24-800.webp 800w, ../assets/images/covers/iron-24-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 40%;" src="../assets/images/covers/iron-24-800.jpg" width="800" height="450" srcset="../assets/images/covers/iron-24-800.jpg 800w, ../assets/images/covers/iron-24-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="blog-category">Case Study Breakdown</div>
       <h2>Content Production at Scale: How We Shot 81 Assets for a National Gym Brand</h2>
       <p class="blog-excerpt">20 videos, 60 photos, 1 drone video &mdash; in 13 shoot hours across 4 blocks. A behind-the-scenes breakdown of the Iron 24 Corporate production.</p>
-      <div class="blog-meta">April 2026 &middot; 8 min read</div>
+      <div class="blog-meta">April 2026 &middot; 6 min read</div>
       <span class="read-more">Read Article &rarr;</span>
     </a>
 
     <a href="themed-content-calendar-food-brands.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/drive/thumbs/13Rk7f3SXPOCh83edmbfA2A-zNUfG2HKT.webp"><img style="object-position: center 55%;" src="../assets/images/drive/13Rk7f3SXPOCh83edmbfA2A-zNUfG2HKT.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/drive/thumbs/13Rk7f3SXPOCh83edmbfA2A-zNUfG2HKT.webp"><img style="object-position: center 55%;" src="../assets/images/drive/13Rk7f3SXPOCh83edmbfA2A-zNUfG2HKT.jpg" width="1200" height="1800" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="blog-category">Strategy Guide</div>
       <h2>How to Build a Themed Content Calendar for Food &amp; Beverage Brands</h2>
       <p class="blog-excerpt">A repeatable, themed framework drawn from a year of managing social for a Pittsburgh meal prep brand.</p>
-      <div class="blog-meta">March 2026 &middot; 9 min read</div>
+      <div class="blog-meta">March 2026 &middot; 6 min read</div>
       <span class="read-more">Read Article &rarr;</span>
     </a>
 
     <a href="organic-social-growth-landscaping.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/sylvan-gardens-800.webp 800w, ../assets/images/covers/sylvan-gardens-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 50%;" src="../assets/images/covers/sylvan-gardens-800.jpg" srcset="../assets/images/covers/sylvan-gardens-800.jpg 800w, ../assets/images/covers/sylvan-gardens-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/sylvan-gardens-800.webp 800w, ../assets/images/covers/sylvan-gardens-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 50%;" src="../assets/images/covers/sylvan-gardens-800.jpg" width="800" height="533" srcset="../assets/images/covers/sylvan-gardens-800.jpg 800w, ../assets/images/covers/sylvan-gardens-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="blog-category">Case Study Breakdown</div>
       <h2>9 Months of Organic Social: Growing a Landscaping Business on Instagram</h2>
       <p class="blog-excerpt">38K+ impact in nine months and four times the prior year&rsquo;s follower growth &mdash; without a dollar of ad spend. The Sylvan Gardens playbook for service businesses.</p>
-      <div class="blog-meta">March 2026 &middot; 8 min read</div>
+      <div class="blog-meta">March 2026 &middot; 6 min read</div>
       <span class="read-more">Read Article &rarr;</span>
     </a>
 
     <a href="cross-brand-partnerships-guide.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/drive/thumbs/16WNhsLUswbmsWj0H31djgYLrtBIMNyR4.webp"><img style="object-position: center 36%;" src="../assets/images/drive/16WNhsLUswbmsWj0H31djgYLrtBIMNyR4.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/drive/thumbs/16WNhsLUswbmsWj0H31djgYLrtBIMNyR4.webp"><img style="object-position: center 36%;" src="../assets/images/drive/16WNhsLUswbmsWj0H31djgYLrtBIMNyR4.jpg" width="608" height="1080" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="blog-category">Strategy Guide</div>
       <h2>How to Build Cross-Brand Partnerships That Actually Work</h2>
       <p class="blog-excerpt">Using the real X Shadyside &times; SXP &times; Lucid Juice partnership as a case study &mdash; structure, incentives, and why a broker makes it work.</p>
-      <div class="blog-meta">February 2026 &middot; 9 min read</div>
+      <div class="blog-meta">February 2026 &middot; 5 min read</div>
       <span class="read-more">Read Article &rarr;</span>
     </a>
 
     <a href="15-fitness-influencers-267k-views.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/x-shadyside-800.webp 800w, ../assets/images/covers/x-shadyside-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 30%;" src="../assets/images/covers/x-shadyside-800.jpg" srcset="../assets/images/covers/x-shadyside-800.jpg 800w, ../assets/images/covers/x-shadyside-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/x-shadyside-800.webp 800w, ../assets/images/covers/x-shadyside-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 30%;" src="../assets/images/covers/x-shadyside-800.jpg" width="800" height="533" srcset="../assets/images/covers/x-shadyside-800.jpg 800w, ../assets/images/covers/x-shadyside-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="blog-category">Case Study Breakdown</div>
       <h2>How 15 Fitness Influencers Drove 267K+ Views in 2 Campaigns</h2>
       <p class="blog-excerpt">A full breakdown of the X Shadyside campaigns &mdash; 15 influencers, 2 seasons, $6,750 spend, 267,838 views.</p>
-      <div class="blog-meta">February 2026 &middot; 10 min read</div>
+      <div class="blog-meta">February 2026 &middot; 5 min read</div>
       <span class="read-more">Read Article &rarr;</span>
     </a>
 
     <a href="influencer-marketing-roi-guide.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/drive/thumbs/13Cc0ExY7ITlC1q2WRsjfA0Ax6ijAJgkE.webp"><img style="object-position: center 28%;" src="../assets/images/drive/13Cc0ExY7ITlC1q2WRsjfA0Ax6ijAJgkE.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/drive/thumbs/13Cc0ExY7ITlC1q2WRsjfA0Ax6ijAJgkE.webp"><img style="object-position: center 28%;" src="../assets/images/drive/13Cc0ExY7ITlC1q2WRsjfA0Ax6ijAJgkE.jpg" width="802" height="1200" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="blog-category">Industry Knowledge</div>
       <h2>How to Calculate Influencer Marketing ROI (With Real Numbers)</h2>
       <p class="blog-excerpt">Using real campaign data from 15+ influencer activations, here's exactly how to measure what your influencer spend is actually returning.</p>
-      <div class="blog-meta">January 2026 &middot; 12 min read</div>
+      <div class="blog-meta">January 2026 &middot; 4 min read</div>
       <span class="read-more">Read Article &rarr;</span>
     </a>
 
     <a href="anatomy-of-a-47k-nonprofit-campaign.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/mfpaa-800.webp 800w, ../assets/images/covers/mfpaa-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 50%;" src="../assets/images/covers/mfpaa-800.jpg" srcset="../assets/images/covers/mfpaa-800.jpg 800w, ../assets/images/covers/mfpaa-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/mfpaa-800.webp 800w, ../assets/images/covers/mfpaa-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 50%;" src="../assets/images/covers/mfpaa-800.jpg" width="800" height="533" srcset="../assets/images/covers/mfpaa-800.jpg 800w, ../assets/images/covers/mfpaa-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="blog-category">Case Study Breakdown</div>
       <h2>Anatomy of a $47K Nonprofit Capital Campaign</h2>
-      <p class="blog-excerpt">How targeted paid media on Meta and LinkedIn raised $47,139 in donations with 87% lower CPC than industry benchmarks.</p>
-      <div class="blog-meta">December 2025 &middot; 10 min read</div>
+      <p class="blog-excerpt">How targeted paid media on Meta and LinkedIn raised $47,139 in donations with 61% lower CPC than industry benchmarks.</p>
+      <div class="blog-meta">December 2025 &middot; 4 min read</div>
       <span class="read-more">Read Article &rarr;</span>
     </a>
 
     <a href="how-we-generated-480k-views-for-dr-tea.html" class="blog-card reveal">
-      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/dr-tea-800.webp 800w, ../assets/images/covers/dr-tea-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 40%;" src="../assets/images/covers/dr-tea-800.jpg" srcset="../assets/images/covers/dr-tea-800.jpg 800w, ../assets/images/covers/dr-tea-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="blog-card-media" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/images/covers/dr-tea-800.webp 800w, ../assets/images/covers/dr-tea-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 480px"><img style="object-position: center 40%;" src="../assets/images/covers/dr-tea-800.jpg" width="800" height="1067" srcset="../assets/images/covers/dr-tea-800.jpg 800w, ../assets/images/covers/dr-tea-1600.jpg 1600w" sizes="(max-width: 768px) 100vw, 480px" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="blog-category">Case Study Breakdown</div>
       <h2>How We Generated 480K Views for a Local Bubble Tea Shop</h2>
       <p class="blog-excerpt">A deep dive into the #LoveIsBrewing Valentine's Day campaign &mdash; from influencer sourcing to $4 CPM results.</p>
-      <div class="blog-meta">November 2025 &middot; 8 min read</div>
+      <div class="blog-meta">November 2025 &middot; 4 min read</div>
       <span class="read-more">Read Article &rarr;</span>
     </a>
 
@@ -328,39 +315,43 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </main>
 
 <footer>
-  <div class="footer-brand">
-    <a href="../" class="logo">
-      <svg viewBox="0 0 260 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Stoop">
-        <rect x="0" y="28" width="8" height="12" fill="#FFCC00"/>
-        <rect x="9" y="20" width="8" height="20" fill="#FFCC00"/>
-        <rect x="18" y="12" width="8" height="28" fill="#FFCC00"/>
-        <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="30" letter-spacing="4">THE STOOP</text>
-      </svg>
-    </a>
-    <p>A digital agency built at the intersection of culture, content, and commerce. Pittsburgh, PA.</p>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="../" class="logo">
+        <svg viewBox="0 0 260 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Stoop">
+          <rect x="0" y="28" width="8" height="12" fill="#FFCC00"/>
+          <rect x="9" y="20" width="8" height="20" fill="#FFCC00"/>
+          <rect x="18" y="12" width="8" height="28" fill="#FFCC00"/>
+          <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="30" letter-spacing="4">THE STOOP</text>
+        </svg>
+      </a>
+      <p>A digital agency built at the intersection of culture, content, and commerce. Pittsburgh, PA.</p>
+    </div>
+    <div class="footer-links"><p class="footer-heading">Navigate</p><ul><li><a href="../#tracks">What We Do</a></li><li><a href="../services/">Services</a></li><li><a href="../work/">Work</a></li><li><a href="../#about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="../blog/">Blog</a></li></ul></div>
+    <div class="footer-links"><p class="footer-heading">Services</p><ul><li><a href="../services/influencer-marketing.html">Influencer Marketing</a></li><li><a href="../services/influencer-coaching.html">Influencer Coaching</a></li><li><a href="../services/digital-advertising.html">Digital Advertising</a></li><li><a href="../services/content-development.html">Content Development</a></li><li><a href="../services/organic-social.html">Organic Social</a></li><li><a href="../services/design-branding.html">Design &amp; Branding</a></li><li><a href="../services/website-design.html">Website Design</a></li><li><a href="../services/automation-ops.html">Automation &amp; Ops</a></li></ul></div>
+    <div class="footer-links"><p class="footer-heading">Resources</p><ul><li><a href="../founder.html">Founder</a></li><li><a href="../process.html">How We Work</a></li><li><a href="../brand.html">Brand &amp; Press</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../reviews.html">Reviews</a></li><li><a href="../policy.html">Policy</a></li></ul></div>
+    <div class="footer-contact">
+      <p class="footer-heading">Connect</p>
+      <p>
+        <a href="mailto:mike@thestooppgh.com">mike@thestooppgh.com</a><br>
+        <a href="tel:+14126160542">(412) 616-0542</a><br>
+        Mon&ndash;Fri, 8am&ndash;6pm ET &middot; Pittsburgh, PA<br>
+        <a href="https://www.instagram.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Instagram: @thestooppgh</a><br>
+        <a href="https://www.facebook.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Facebook: @thestooppgh</a><br>
+        <a href="https://www.linkedin.com/company/the-stoop-llc/" target="_blank" rel="noopener noreferrer">LinkedIn: The Stoop LLC</a><br>
+        <a href="https://www.youtube.com/@thestooppgh" target="_blank" rel="noopener noreferrer">YouTube: @thestooppgh</a>
+      </p>
+    </div>
   </div>
-  <div class="footer-links"><p class="footer-heading">Navigate</p><ul><li><a href="../#tracks" >What We Do</a></li><li><a href="../#services">Services</a></li><li><a href="../work/">Work</a></li><li><a href="../#about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="../blog/">Blog</a></li></ul></div>
-  <div class="footer-links"><p class="footer-heading">Resources</p><ul><li><a href="../founder.html">Founder</a></li><li><a href="../process.html">How We Work</a></li><li><a href="../brand.html">Brand &amp; Press</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../reviews.html">Reviews</a></li><li><a href="../policy.html">Policy</a></li></ul></div>
-  <div class="footer-contact">
-    <p class="footer-heading">Connect</p>
-    <p>
-      <a href="mailto:mike@thestooppgh.com">mike@thestooppgh.com</a><br><a href="tel:+14126160542">(412) 616-0542</a><br>Mon&ndash;Fri, 8am&ndash;6pm ET &middot; Pittsburgh, PA<br>
-      <a href="https://www.instagram.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Instagram: @thestooppgh</a><br>
-      <a href="https://www.facebook.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Facebook: @thestooppgh</a><br>
-      <a href="https://www.linkedin.com/company/the-stoop-llc/" target="_blank" rel="noopener noreferrer">LinkedIn: The Stoop LLC</a>
-    </p>
+  <div class="footer-bottom">
+    <span>&copy; 2026 The Stoop. All Rights Reserved.</span>
+    <span>Pittsburgh, PA</span>
   </div>
 </footer>
-<div class="footer-bottom">
-  <span>&copy; 2026 The Stoop. All Rights Reserved.</span>
-  <span>Pittsburgh, PA</span>
-</div>
 
+<script src="../assets/js/site.js?v=20261224a" defer></script>
 <!-- GoHighLevel External Tracking: page views, lead attribution and the /contact form.
      The onload/onerror flags let assets/js/contact.js tell whether it loaded. -->
 <script defer src="https://link.thestooppgh.com/js/external-tracking.js" data-tracking-id="tk_00bf48d3b0b44df5a72309753dfcfd62" onload="window.stoopTracker='loaded'" onerror="window.stoopTracker='failed'"></script>
-<script src="../assets/js/site.js?v=20261027a" defer></script>
-<!-- GoHighLevel Tracking & Chat -->
-<script defer src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="VFfiJB9V5cFgFY6M9QWC"></script>
 </body>
 </html>

@@ -1,13 +1,19 @@
 /* THE STOOP — shared site behavior (deferred on every page)
    The <html> element gets a .js class from an inline snippet in <head>;
-   reveal-hiding CSS is scoped to html.js so content is never stuck hidden. */
+   reveal-hiding CSS is scoped to html.js so content is never stuck hidden.
+   If this file hasn't run after 4 seconds, that snippet takes the class off
+   again and everything shows without the animation. */
 (function () {
   'use strict';
+
+  window.stoopReady = true;
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var desktop = window.matchMedia('(min-width: 769px)');
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Reveal on scroll ----------
+     Any part of a block in view reveals it. (Asking for 10% of its height kept
+     very tall blocks blank on small or zoomed-in screens.) */
   var reveals = document.querySelectorAll('.reveal');
   if (reveals.length) {
     if ('IntersectionObserver' in window) {
@@ -18,7 +24,7 @@
             revealObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 });
+      });
       reveals.forEach(function (el) { revealObserver.observe(el); });
     } else {
       reveals.forEach(function (el) { el.classList.add('visible'); });
@@ -121,6 +127,10 @@
         player.setAttribute('allow', 'autoplay; fullscreen');
         player.setAttribute('allowfullscreen', '');
         player.title = label;
+        // The play button is gone: move keyboard focus into the player that replaced it.
+        player.addEventListener('load', function () {
+          if (document.activeElement === document.body) player.focus({ preventScroll: true });
+        });
       }
       frame.innerHTML = '';
       frame.appendChild(player);
@@ -146,7 +156,14 @@
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'cs-more';
     btn.textContent = 'Show all ' + items.length + (isVideo ? ' videos' : ' photos');
-    btn.addEventListener('click', function () { grid.classList.remove('is-collapsed'); btn.remove(); });
+    btn.addEventListener('click', function () {
+      var firstHidden = Array.prototype.filter.call(items, function (item) { return !item.getClientRects().length; })[0];
+      grid.classList.remove('is-collapsed');
+      btn.remove();
+      // The button is gone: keyboard focus continues at the first item it revealed.
+      var next = firstHidden && (isVideo ? firstHidden.querySelector('.cs-video-play') : firstHidden);
+      if (next) next.focus({ preventScroll: true });
+    });
     grid.insertAdjacentElement('afterend', btn);
   });
 
@@ -170,6 +187,49 @@
       });
     });
   }
+
+  /* ---------- Instagram posts ----------
+     One embedded post is several megabytes, so Instagram's script waits until
+     the visitor is close to the section and starts with one row; a button
+     brings in the rest. Until then each post is a plain link. */
+  document.querySelectorAll('.cs-embeds').forEach(function (grid) {
+    var posts = Array.prototype.slice.call(grid.querySelectorAll('.cs-embed'));
+    var row = desktop.matches ? 3 : 2;
+    var rest = posts.slice(row);
+    var embed = function (list) {
+      list.forEach(function (post) { post.hidden = false; post.classList.add('instagram-media'); });
+      if (window.instgrm) { window.instgrm.Embeds.process(); return; }
+      if (document.querySelector('script[src*="instagram.com/embed.js"]')) return;
+      var el = document.createElement('script');
+      el.async = true;
+      el.src = 'https://www.instagram.com/embed.js';
+      document.head.appendChild(el);
+    };
+    // Instagram's frames come without a title, which screen readers need.
+    new MutationObserver(function () {
+      grid.querySelectorAll('iframe:not([title])').forEach(function (f) { f.title = 'Instagram post'; });
+    }).observe(grid, { childList: true });
+    if (rest.length) {
+      rest.forEach(function (post) { post.hidden = true; });
+      var more = document.createElement('button');
+      more.type = 'button'; more.className = 'cs-more';
+      more.textContent = 'Show all ' + posts.length + ' posts';
+      more.addEventListener('click', function () {
+        more.remove();
+        embed(rest);
+        grid.tabIndex = -1; // keyboard focus stays with the posts, not at the top of the page
+        grid.focus({ preventScroll: true });
+      });
+      grid.insertAdjacentElement('afterend', more);
+    }
+    if (!('IntersectionObserver' in window)) { embed(posts.slice(0, row)); return; }
+    var near = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      near.disconnect();
+      embed(posts.slice(0, row));
+    }, { rootMargin: '600px 0px' });
+    near.observe(grid);
+  });
 
   /* ---------- Cover image fallback ----------
      Cover photos are served from Google Drive. If one fails to load, drop it
@@ -258,11 +318,14 @@
     if (!navLinks.id) navLinks.id = 'site-nav-links';
     menuToggle.setAttribute('aria-controls', navLinks.id);
     menuToggle.setAttribute('aria-expanded', 'false');
+    var behindMenu = document.querySelectorAll('main, footer');
     var setMenu = function (open) {
       navLinks.classList.toggle('open', open);
       menuToggle.classList.toggle('active', open);
       menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       document.body.classList.toggle('nav-open', open);
+      // The open menu covers the page, so Tab and screen readers stay in it.
+      behindMenu.forEach(function (el) { el.inert = open; });
     };
     menuToggle.addEventListener('click', function () {
       setMenu(!navLinks.classList.contains('open'));
@@ -276,6 +339,10 @@
         menuToggle.focus();
       }
     });
+    // Rotating a tablet or widening the window past the phone layout closes it.
+    if (desktop.addEventListener) {
+      desktop.addEventListener('change', function () { if (desktop.matches) setMenu(false); });
+    }
   }
 
   /* ---------- Homepage hero video ----------
@@ -341,4 +408,83 @@
     if (document.readyState === 'complete') loadVideo();
     else window.addEventListener('load', loadVideo);
   }
+
+  /* ---------- Footer year ---------- */
+  var copyright = document.querySelector('.footer-bottom span');
+  if (copyright) copyright.textContent = copyright.textContent.replace(/\d{4}/, new Date().getFullYear());
+
+  /* ---------- Tags ----------
+     Google Analytics loads from here, and so do Tag Manager and live chat when
+     they are switched on, so one edit covers every page:
+       ga4   GA4 measurement ID
+       gtm   Google Tag Manager container ID; empty = not loaded
+       chat  GoHighLevel chat widget ID; empty = no chat
+     They start at the first scroll, tap, key press or mouse move, or 3.5
+     seconds after the page has loaded, so they never slow the page down. The
+     consent defaults in each page's <head> always run first. Thank-you pages
+     carry their own GA4 tag, because the lead event must not wait. */
+  var TAGS = { ga4: 'G-L3QFSMDD86', gtm: '', chat: '' };
+
+  var UNSENT = 'stoop_unsent_views';
+  var ga4 = document.querySelector('script[src*="/gtag/js"]') ? '' : TAGS.ga4;
+  var unsent = [];
+  var counted = !ga4;
+  var started = false;
+
+  var addScript = function (src, attrs, onload) {
+    var el = document.createElement('script');
+    el.async = true;
+    Object.keys(attrs).forEach(function (name) { el.setAttribute(name, attrs[name]); });
+    if (onload) el.onload = onload;
+    el.src = src;
+    document.head.appendChild(el);
+  };
+
+  // Someone who clicks through before GA4 is up would drop the page they landed
+  // on, and with it where they came from. The next page sends that view first.
+  if (ga4) {
+    try {
+      unsent = JSON.parse(sessionStorage.getItem(UNSENT)) || [];
+      sessionStorage.removeItem(UNSENT);
+    } catch (e) { /* storage blocked: only this page's view is sent */ }
+    window.addEventListener('pagehide', function () {
+      if (counted) return;
+      counted = true;
+      var views = unsent.concat({
+        page_location: location.href.split('#')[0],
+        page_referrer: document.referrer,
+        page_title: document.title
+      });
+      unsent = [];
+      try { sessionStorage.setItem(UNSENT, JSON.stringify(views)); } catch (e) { /* as above */ }
+    });
+  }
+
+  var startTags = function () {
+    if (started) return;
+    started = true;
+    if (ga4) {
+      window.gtag('config', ga4, unsent.length ? { send_page_view: false } : {});
+      unsent.forEach(function (view) { window.gtag('event', 'page_view', view); });
+      if (unsent.length) window.gtag('event', 'page_view');
+      addScript('https://www.googletagmanager.com/gtag/js?id=' + ga4, {}, function () { counted = true; });
+    }
+    if (TAGS.gtm) {
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      addScript('https://www.googletagmanager.com/gtm.js?id=' + TAGS.gtm, {});
+    }
+    if (TAGS.chat) {
+      addScript('https://widgets.leadconnectorhq.com/loader.js', {
+        'data-resources-url': 'https://widgets.leadconnectorhq.com/chat-widget/loader.js',
+        'data-widget-id': TAGS.chat
+      });
+    }
+  };
+
+  ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'mousemove'].forEach(function (type) {
+    window.addEventListener(type, startTags, { once: true, passive: true });
+  });
+  var startSoon = function () { setTimeout(startTags, 3500); };
+  if (document.readyState === 'complete') startSoon();
+  else window.addEventListener('load', startSoon);
 })();

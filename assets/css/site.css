@@ -66,6 +66,11 @@ body {
    as if it were the direct child, so existing cover styles apply unchanged. */
 picture { display: contents; }
 
+/* Links inside a sentence: underlined, so they don't rely on colour alone */
+.text-link { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
+
+.text-link:hover { color: var(--yellow-bright); }
+
 /* GRAIN OVERLAY */
   body::after {
     content: '';
@@ -107,7 +112,7 @@ picture { display: contents; }
 
 .skip-link:focus { top: 16px; }
 
-a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
     outline: 3px solid var(--yellow);
     outline-offset: 3px;
   }
@@ -383,7 +388,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     font-size: 1.125rem;
     letter-spacing: 8px;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.45);
+    color: rgba(255,255,255,0.5);
     padding: 0 40px;
   }
 
@@ -589,6 +594,27 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     transform: translateX(0);
   }
 
+/* SERVICES PAGE: one block per service with who it is for, price and example */
+.svc-hub { max-width: 1280px; margin: 0 auto; }
+
+.svc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+
+.svc-item { padding: 40px 36px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+
+.svc-item h3 { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+
+.svc-item h3 a { color: var(--white); text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+.svc-item h3 a:hover { color: var(--yellow); }
+
+.svc-item p { font-size: 0.9375rem; line-height: 1.7; color: var(--mid); }
+
+.svc-item dl { display: grid; grid-template-columns: 96px 1fr; gap: 12px 16px; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.875rem; line-height: 1.6; }
+
+.svc-item dt { color: var(--yellow); font-weight: 700; }
+
+.svc-item dd { margin: 0; color: var(--white); }
+
 /* STATS */
   .stats-bar {
     display: grid;
@@ -735,7 +761,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     font-size: 0.625rem;
     letter-spacing: 5px;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.55);
     writing-mode: vertical-rl;
   }
 
@@ -1146,12 +1172,15 @@ a.case-card {
 /* FOOTER */
   footer {
     border-top: 1px solid rgba(255,255,255,0.08);
-    padding: 60px 40px;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 40px;
     font-size: 0.75rem;
     color: var(--mid);
+  }
+
+.footer-grid {
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1.2fr 0.9fr 1.3fr;
+    gap: 40px;
   }
 
 footer a { color: var(--mid); text-decoration: none; transition: color 0.3s; }
@@ -1173,6 +1202,8 @@ footer a:hover { color: var(--yellow); }
 .footer-links a, .footer-contact a { display: inline-block; padding: 4px 0; }
 
 .footer-contact p { line-height: 2; }
+
+.footer-contact .footer-heading { line-height: inherit; }
 
 .footer-bottom {
     border-top: 1px solid rgba(255,255,255,0.05); padding: 24px 40px;
@@ -1490,7 +1521,7 @@ body::after {
 .field input, .field select, .field textarea {
     width: 100%; padding: 14px 16px; border-radius: 0;
     background: var(--black); color: var(--white);
-    border: 1px solid rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
     font: inherit; font-size: 1rem; /* 16px keeps iOS from zooming on focus */
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
@@ -1620,12 +1651,6 @@ nav {
 .metrics-section { padding: 80px 40px; background: var(--yellow); }
 
 .case-content { padding: 100px 40px; max-width: 900px; margin: 0 auto; }
-
-footer {
-    border-top: 1px solid rgba(255,255,255,0.08);
-    padding: 60px 40px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 40px; font-size: 0.75rem; color: var(--mid);
-  }
 
 
 .thank-you-hero {
@@ -1895,6 +1920,9 @@ footer {
   .drive-gallery-grid { column-count: 2; }
   .video-grid { grid-template-columns: 1fr; }
   .design-grid { grid-template-columns: 1fr 1fr; }
+  /* Footer: logo on top, the three link lists in a row, contact details below */
+  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-brand, .footer-contact { grid-column: 1 / -1; }
 }
 
 /* ============================================
@@ -1956,6 +1984,8 @@ footer {
   /* CASE STUDIES */
   .case-hero { padding: 120px 20px 60px; }
   .case-content { padding: 60px 20px; }
+  .svc-list { grid-template-columns: 1fr; margin-top: 32px; }
+  .svc-item { padding: 28px 20px; }
   .campaigns { padding: 60px 20px; }
   .metrics-section { padding: 60px 20px; }
   .metrics-grid { grid-template-columns: 1fr; }
@@ -1984,8 +2014,9 @@ footer {
   .steps-grid { grid-template-columns: 1fr; }
 
   /* FOOTER */
-  footer { grid-template-columns: 1fr; }
-  .footer-bottom { flex-direction: column; gap: 8px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; padding: 60px 20px; gap: 40px 20px; }
+  .footer-contact { grid-column: auto; }
+  .footer-bottom { flex-direction: column; gap: 8px; padding-left: 20px; padding-right: 20px; }
 }
 
 /* ============================================
@@ -2447,6 +2478,12 @@ footer {
   margin: 32px auto 0;
 }
 
+/* Placeholder until Instagram's own frame replaces it (site.js, "Instagram posts") */
+.cs-embed { display: grid; place-items: center; text-align: center; }
+html.js .cs-embed { min-height: 440px; }
+.cs-embed[hidden] { display: none; }
+.cs-embed a { padding: 24px; font-size: 0.8125rem; line-height: 1.7; color: var(--yellow); text-underline-offset: 3px; }
+
 /* Long bullet lists inside campaign sections flow in two columns */
 .campaigns .case-content { max-width: 1000px; }
 
@@ -2456,6 +2493,7 @@ footer {
 
 /* Lightbox */
 .cs-lightbox {
+  margin: auto;
   border: 0;
   padding: 0;
   background: transparent;

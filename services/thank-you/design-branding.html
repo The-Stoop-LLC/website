@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <!-- Google tag (gtag.js) with Consent Mode v2: storage defaults to denied
      for visitors in the EEA, UK and Switzerland (Google models their
-     traffic) and granted everywhere else. Must run before GA4 and GTM. -->
+     traffic) and granted everywhere else. Must run before GA4. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -19,13 +19,6 @@
   gtag('config', 'G-L3QFSMDD86');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L3QFSMDD86"></script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PWLD85D9');</script>
-<!-- End Google Tag Manager -->
 <!-- Lead conversion: fires once per browser session per form, so a
      refresh of this page doesn't count a second lead. -->
 <script>
@@ -35,7 +28,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     gtag('event', 'generate_lead', { form_name: 'Design & Branding' });
   })();
 </script>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.stoopReady)document.documentElement.classList.remove('js')},4000);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Thank You — Design & Branding | THE STOOP</title>
 <meta name="robots" content="noindex, nofollow">
@@ -48,7 +41,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:image:alt" content="The Stoop — digital advertising and influencer marketing agency in Pittsburgh, PA">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://thestooppgh.com/services/thank-you/design-branding.html">
-<meta property="og:site_name" content="THE STOOP">
+<meta property="og:site_name" content="The Stoop">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -56,15 +49,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://widgets.leadconnectorhq.com">
 <link rel="preload" href="../../assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=20261027a">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261224a">
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PWLD85D9" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- NAV -->
 <nav>
@@ -76,17 +65,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="34" letter-spacing="5">THE STOOP</text>
     </svg>
   </a>
+  <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
   <ul class="nav-links">
     <li><a href="../../#tracks">What We Do</a></li>
-    <li><a href="../../#services">Services</a></li>
+    <li><a href="../../services/">Services</a></li>
     <li><a href="../../work/">Work</a></li>
     <li><a href="../../#about">About</a></li>
     <li><a href="/contact">Contact</a></li>
     <li><a href="../../blog/">Blog</a></li>
   </ul>
-  <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
 </nav>
 
 <main id="main">
@@ -129,39 +118,43 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </main>
 
 <footer>
-  <div class="footer-brand">
-    <a href="../../" class="logo">
-      <svg viewBox="0 0 260 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Stoop">
-        <rect x="0" y="28" width="8" height="12" fill="#FFCC00"/>
-        <rect x="9" y="20" width="8" height="20" fill="#FFCC00"/>
-        <rect x="18" y="12" width="8" height="28" fill="#FFCC00"/>
-        <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="30" letter-spacing="4">THE STOOP</text>
-      </svg>
-    </a>
-    <p>A digital agency built at the intersection of culture, content, and commerce. Pittsburgh, PA.</p>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="../../" class="logo">
+        <svg viewBox="0 0 260 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Stoop">
+          <rect x="0" y="28" width="8" height="12" fill="#FFCC00"/>
+          <rect x="9" y="20" width="8" height="20" fill="#FFCC00"/>
+          <rect x="18" y="12" width="8" height="28" fill="#FFCC00"/>
+          <text x="34" y="35" fill="white" font-family="'Anton', sans-serif" font-size="30" letter-spacing="4">THE STOOP</text>
+        </svg>
+      </a>
+      <p>A digital agency built at the intersection of culture, content, and commerce. Pittsburgh, PA.</p>
+    </div>
+    <div class="footer-links"><p class="footer-heading">Navigate</p><ul><li><a href="../../#tracks">What We Do</a></li><li><a href="../../services/">Services</a></li><li><a href="../../work/">Work</a></li><li><a href="../../#about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="../../blog/">Blog</a></li></ul></div>
+    <div class="footer-links"><p class="footer-heading">Services</p><ul><li><a href="../../services/influencer-marketing.html">Influencer Marketing</a></li><li><a href="../../services/influencer-coaching.html">Influencer Coaching</a></li><li><a href="../../services/digital-advertising.html">Digital Advertising</a></li><li><a href="../../services/content-development.html">Content Development</a></li><li><a href="../../services/organic-social.html">Organic Social</a></li><li><a href="../../services/design-branding.html">Design &amp; Branding</a></li><li><a href="../../services/website-design.html">Website Design</a></li><li><a href="../../services/automation-ops.html">Automation &amp; Ops</a></li></ul></div>
+    <div class="footer-links"><p class="footer-heading">Resources</p><ul><li><a href="../../founder.html">Founder</a></li><li><a href="../../process.html">How We Work</a></li><li><a href="../../brand.html">Brand &amp; Press</a></li><li><a href="../../faq.html">FAQ</a></li><li><a href="../../pricing.html">Pricing</a></li><li><a href="../../reviews.html">Reviews</a></li><li><a href="../../policy.html">Policy</a></li></ul></div>
+    <div class="footer-contact">
+      <p class="footer-heading">Connect</p>
+      <p>
+        <a href="mailto:mike@thestooppgh.com">mike@thestooppgh.com</a><br>
+        <a href="tel:+14126160542">(412) 616-0542</a><br>
+        Mon&ndash;Fri, 8am&ndash;6pm ET &middot; Pittsburgh, PA<br>
+        <a href="https://www.instagram.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Instagram: @thestooppgh</a><br>
+        <a href="https://www.facebook.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Facebook: @thestooppgh</a><br>
+        <a href="https://www.linkedin.com/company/the-stoop-llc/" target="_blank" rel="noopener noreferrer">LinkedIn: The Stoop LLC</a><br>
+        <a href="https://www.youtube.com/@thestooppgh" target="_blank" rel="noopener noreferrer">YouTube: @thestooppgh</a>
+      </p>
+    </div>
   </div>
-  <div class="footer-links"><p class="footer-heading">Navigate</p><ul><li><a href="../../#tracks" >What We Do</a></li><li><a href="../../#services">Services</a></li><li><a href="../../work/">Work</a></li><li><a href="../../#about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="../../blog/">Blog</a></li></ul></div>
-  <div class="footer-links"><p class="footer-heading">Resources</p><ul><li><a href="../../founder.html">Founder</a></li><li><a href="../../process.html">How We Work</a></li><li><a href="../../brand.html">Brand &amp; Press</a></li><li><a href="../../faq.html">FAQ</a></li><li><a href="../../pricing.html">Pricing</a></li><li><a href="../../reviews.html">Reviews</a></li><li><a href="../../policy.html">Policy</a></li></ul></div>
-  <div class="footer-contact">
-    <p class="footer-heading">Connect</p>
-    <p>
-      <a href="mailto:mike@thestooppgh.com">mike@thestooppgh.com</a><br><a href="tel:+14126160542">(412) 616-0542</a><br>Mon&ndash;Fri, 8am&ndash;6pm ET &middot; Pittsburgh, PA<br>
-      <a href="https://www.instagram.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Instagram: @thestooppgh</a><br>
-      <a href="https://www.facebook.com/thestooppgh/" target="_blank" rel="noopener noreferrer">Facebook: @thestooppgh</a><br>
-      <a href="https://www.linkedin.com/company/the-stoop-llc/" target="_blank" rel="noopener noreferrer">LinkedIn: The Stoop LLC</a>
-    </p>
+  <div class="footer-bottom">
+    <span>&copy; 2026 The Stoop. All Rights Reserved.</span>
+    <span>Pittsburgh, PA</span>
   </div>
 </footer>
-<div class="footer-bottom">
-  <span>&copy; 2026 The Stoop. All Rights Reserved.</span>
-  <span>Pittsburgh, PA</span>
-</div>
 
+<script src="../../assets/js/site.js?v=20261224a" defer></script>
 <!-- GoHighLevel External Tracking: page views, lead attribution and the /contact form.
      The onload/onerror flags let assets/js/contact.js tell whether it loaded. -->
 <script defer src="https://link.thestooppgh.com/js/external-tracking.js" data-tracking-id="tk_00bf48d3b0b44df5a72309753dfcfd62" onload="window.stoopTracker='loaded'" onerror="window.stoopTracker='failed'"></script>
-<script src="../../assets/js/site.js?v=20261027a" defer></script>
-<!-- GoHighLevel Tracking & Chat -->
-<script defer src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="VFfiJB9V5cFgFY6M9QWC"></script>
 </body>
 </html>
